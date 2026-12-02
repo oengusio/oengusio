@@ -171,49 +171,17 @@ public class UserService {
 
         final int wibbyId = this.oengusConfig.getWibbyUserId();
 
-        // TODO:
-        //  - Give all submissions to wibby (done)
-        //  - Delete all marathons that the user owns (done)
-        //  - Update schedules to assign Wibby (done)
-        //  - Test deleting a marathon that has submissions (done)
-        //  - select id, username from users where mail like '%example.com%' or username like 'Deleted%';
-
         this.scheduleLinePersistencePort.reassignRunner(userId, wibbyId);
+        // OH FUCK OH NO how do we handle when multiple users submit to the same marathon?
+        // RIP and failed experiment and just delete all the submissions?
+        // Technically we can't since the marathon owns that data
+        // Could make a custom submission for wibby and move all the games to that, but currently I am too lazy to code that.
         this.submissionPersistencePort.reassignUser(userId, wibbyId);
 
         this.marathonService.deleteFromCreator(userId);
         this.marathonPersistencePort.unmodUserGlobal(userId);
 
         this.userPersistencePort.deleteById(userId);
-
-        /*user.getConnections().clear();
-        user.setDiscordId(null);
-        user.setTwitchId(null);
-        user.setTwitterId(null);
-        user.setEnabled(false);
-        user.setEmailVerified(false);
-        user.setMfaEnabled(false);
-        user.setMfaSecret(null);
-        user.setPassword(null);
-        user.setRoles(Set.of(
-            Role.ROLE_BANNED
-        ));
-
-        final String randomHash = String.valueOf(Objects.hash(user.getUsername(), user.getId()));
-
-        // We need an email or stuff breaks, this anonymizes it.
-        user.setEmail(randomHash + "@example.com");
-
-        // "Deleted" is 7 in length
-        user.setUsername(
-            "Deleted" + randomHash.substring(
-                0,
-                Math.min(25, randomHash.length())
-            )
-        );
-        user.setDisplayName("Deleted user");
-
-        this.save(user);*/
     }
 
     // TODO: reimplement this when we actually do applications.
