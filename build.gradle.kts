@@ -6,20 +6,20 @@ plugins {
     java
     application
 
-    id("org.springframework.boot") version "4.0.0"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
     id("io.freefair.lombok") version "9.5.0"
 }
 
 dependencyManagement {
     imports {
-        mavenBom("org.springframework.cloud:spring-cloud-dependencies:2025.1.4")
+        mavenBom("org.springframework.cloud:spring-cloud-dependencies:2026.0.0")
     }
 }
 
 project.group = "app.oengus"
 // Version code is year.month.(release num)
-project.version = "2026.03.1"
+project.version = "2026.12.1"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_25
@@ -67,7 +67,7 @@ dependencies {
     implementation("de.taimos:totp:1.0")
 
     // POSTGRESQL
-    implementation("org.postgresql:postgresql:42.7.13")
+    implementation("org.postgresql:postgresql:42.7.14")
 
     // JWT
     implementation("io.jsonwebtoken:jjwt-api:0.13.0")
@@ -90,7 +90,7 @@ dependencies {
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.1.0")
 
     // iCal4J
-    implementation("org.mnode.ical4j:ical4j:4.3.0")
+    implementation("org.mnode.ical4j:ical4j:4.4.0")
 
     // Paypal
     implementation("com.paypal.sdk:checkout-sdk:2.0.0")

@@ -43,8 +43,8 @@ public class MarathonServiceTests {
         assertNotEquals(startDate, createdMarathon.getStartDate());
         assertNotEquals(endDate, createdMarathon.getEndDate());
 
-        assertEquals(startDate.withSecond(0), createdMarathon.getStartDate());
-        assertEquals(endDate.withSecond(0), createdMarathon.getEndDate());
+        assertEquals(startDate.withSecond(0).withNano(0), createdMarathon.getStartDate());
+        assertEquals(endDate.withSecond(0).withNano(0), createdMarathon.getEndDate());
     }
 
     @Test

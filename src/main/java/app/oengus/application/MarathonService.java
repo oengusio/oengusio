@@ -49,8 +49,8 @@ public class MarathonService {
 
     public Marathon create(final Marathon marathon) {
         marathon.setDefaultSetupTime(Duration.ofMinutes(15));
-        marathon.setStartDate(marathon.getStartDate().withSecond(0));
-        marathon.setEndDate(marathon.getEndDate().withSecond(0));
+        marathon.setStartDate(marathon.getStartDate().withSecond(0).withNano(0));
+        marathon.setEndDate(marathon.getEndDate().withSecond(0).withNano(0));
 
         return this.marathonPersistencePort.save(marathon);
     }
