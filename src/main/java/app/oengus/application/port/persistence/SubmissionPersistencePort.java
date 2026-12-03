@@ -15,6 +15,8 @@ public interface SubmissionPersistencePort {
 
     Submission getByGameId(int gameId);
 
+    List<Submission> findTopLevelByUser(int userId);
+
     Submission getToplevelByGamId(int gameId);
 
     Optional<Submission> findForUserInMarathon(int userId, String marathonId);
@@ -32,6 +34,8 @@ public interface SubmissionPersistencePort {
 
     void deleteByMarathon(String marathonId);
 
+    void deleteByUser(int userId);
+
     void delete(Submission submission);
 
     List<Submission> findByUser(int userId);
@@ -44,5 +48,7 @@ public interface SubmissionPersistencePort {
 
     Map<Integer, OengusUser> findUsersByIds(List<Integer> submissionIds);
 
-    void reassignUser(int oldUserId, int newUserid);
+    void reassignSubmissionData(int userSubmissionId, int wibbySubmissionId);
+
+    Submission upsertSimple(int userId, String marathonId);
 }

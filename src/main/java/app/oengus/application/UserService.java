@@ -10,6 +10,7 @@ import app.oengus.domain.PatreonPledgeStatus;
 import app.oengus.domain.Role;
 import app.oengus.domain.marathon.Marathon;
 import app.oengus.domain.submission.Status;
+import app.oengus.domain.submission.Submission;
 import app.oengus.domain.user.SubmissionHistoryEntry;
 import app.oengus.domain.user.SupporterStatus;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ import javax.security.auth.login.LoginException;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.*;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static app.oengus.domain.Constants.MIN_PATREON_PLEDGE_AMOUNT;
@@ -170,13 +172,30 @@ public class UserService {
         }
 
         final int wibbyId = this.oengusConfig.getWibbyUserId();
+        final var userSubmissions = this.submissionPersistencePort.findTopLevelByUser(userId);
+
+        // users are only able to have a single submission per marathon, wibby is no exception.
+        // so lets just force a submission per marathon that our to be deleted user has a submission.
+        // not sure if I should do this in the loop instead tho KEK
+        final var wibbySubmissions = userSubmissions.stream()
+            .map(Submission::getMarathonId)
+            .map(
+                (mId) -> this.submissionPersistencePort.upsertSimple(wibbyId, mId)
+            )
+            .collect(
+                Collectors.toMap(Submission::getMarathonId, (sub) -> sub)
+            );
+
+        // Works for now, can optimize always later
+        for (var userSubmission : userSubmissions) {
+            final var wibbySubmission = wibbySubmissions.get(userSubmission.getMarathonId());
+
+            this.submissionPersistencePort.reassignSubmissionData(userSubmission.getId(), wibbySubmission.getId());
+        }
 
         this.scheduleLinePersistencePort.reassignRunner(userId, wibbyId);
-        // OH FUCK OH NO how do we handle when multiple users submit to the same marathon?
-        // RIP and failed experiment and just delete all the submissions?
-        // Technically we can't since the marathon owns that data
-        // Could make a custom submission for wibby and move all the games to that, but currently I am too lazy to code that.
-        this.submissionPersistencePort.reassignUser(userId, wibbyId);
+
+        this.submissionPersistencePort.deleteByUser(userId);
 
         this.marathonService.deleteFromCreator(userId);
         this.marathonPersistencePort.unmodUserGlobal(userId);

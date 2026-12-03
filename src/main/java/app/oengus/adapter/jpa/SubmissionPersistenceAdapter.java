@@ -45,6 +45,14 @@ public class SubmissionPersistenceAdapter implements SubmissionPersistencePort {
     }
 
     @Override
+    public List<Submission> findTopLevelByUser(int userId) {
+        return this.repository.findByUser(User.ofId(userId))
+            .stream()
+            .map(this.mapper::toToplevelDomainWithoutUser)
+            .toList();
+    }
+
+    @Override
     @Transactional
     public Submission getToplevelByGamId(int gameId) {
         final var entity = this.repository.findByGamesContaining(
@@ -171,6 +179,12 @@ public class SubmissionPersistenceAdapter implements SubmissionPersistencePort {
 
     @Override
     @Transactional
+    public void deleteByUser(int userId) {
+        this.repository.deleteByUser(User.ofId(userId));
+    }
+
+    @Override
+    @Transactional
     public void delete(Submission submission) {
         this.repository.deleteById(submission.getId());
     }
@@ -222,7 +236,18 @@ public class SubmissionPersistenceAdapter implements SubmissionPersistencePort {
 
     @Override
     @Transactional
-    public void reassignUser(int oldUserId, int newUserid) {
-       this.repository.reassignUser(oldUserId, newUserid);
+    public void reassignSubmissionData(int userSubmissionId, int wibbySubmissionId) {
+        this.repository.reassignSubmissionData(userSubmissionId, wibbySubmissionId);
+    }
+
+    @Override
+    @Transactional
+    public Submission upsertSimple(int userId, String marathonId) {
+        final var fuckingData = this.repository.upsert(userId, marathonId);
+
+        return new Submission(
+            (Integer) fuckingData.get("id"),
+             fuckingData.get("marathon_id").toString()
+        );
     }
 }

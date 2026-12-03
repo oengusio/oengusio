@@ -77,6 +77,8 @@ public interface SubmissionRepository extends CrudRepository<SubmissionEntity, I
 
     void deleteByMarathon(MarathonEntity marathon);
 
+    void deleteByUser(User user);
+
     List<SubmissionEntity> findByUser(User user);
 
     Page<SubmissionEntity> findByMarathonOrderByIdAsc(MarathonEntity marathon, Pageable pageable);
@@ -89,8 +91,35 @@ public interface SubmissionRepository extends CrudRepository<SubmissionEntity, I
 
     @Modifying
     @Query(
-        value = "UPDATE submission SET user_id = :newUseId WHERE user_id = :oldUserId",
+        value = "UPDATE game SET submission_id = :wibbySubmissionId WHERE submission_id = :userSubmissionId;" +
+            "UPDATE answer SET submission_id = :wibbySubmissionId WHERE submission_id = :userSubmissionId;" +
+            "UPDATE availability SET submission_id = :wibbySubmissionId WHERE submission_id = :userSubmissionId;" +
+            "UPDATE opponent SET opponent_submission_id = :wibbySubmissionId WHERE opponent_submission_id = :userSubmissionId;",
         nativeQuery = true
     )
-    void reassignUser(@Param(value = "oldUserId") int oldUserId, @Param(value = "newUseId") int newUserId);
+    void reassignSubmissionData(@Param(value = "userSubmissionId") int userSubmissionId, @Param(value = "wibbySubmissionId") int wibbySubmissionId);
+
+    // Imagine not running postgres 19 and having to do this instead of ON CONFLICT DO SELECT
+    // full on versionmogging on display
+    @Query(
+        value = """
+            WITH inserted AS (
+                INSERT INTO submission (user_id, marathon_id)
+                    VALUES (:user, :marathon)
+                    ON CONFLICT DO NOTHING
+                    RETURNING id, user_id, marathon_id
+            )
+            SELECT * FROM inserted
+            
+            UNION ALL
+            
+            SELECT id, user_id, marathon_id
+            FROM submission
+            WHERE user_id = :user AND marathon_id = :marathon
+              AND NOT EXISTS (SELECT 1 FROM inserted)""",
+        nativeQuery = true
+    )
+    Map<String, Object> upsert(@Param("user") int user, @Param("marathon") String marathon);
+
+    int user(User user);
 }

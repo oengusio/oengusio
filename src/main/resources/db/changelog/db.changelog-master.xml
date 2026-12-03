@@ -4,7 +4,10 @@
         xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+		http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+		http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!-- and a big fuck you to liquibase for having to introduce this in the first place -->
+    <removeChangeSetProperty change="addColumn" remove="beforeColumn" dbms="postgresql" />
 
     <changeSet id="20190428-01" author="gyoo">
         <createTable tableName="users">

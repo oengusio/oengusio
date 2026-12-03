@@ -29,6 +29,15 @@ public interface SubmissionEntityMapper {
     @Mapping(target = "marathonId", source = "marathon.id")
     Submission toToplevelDomain(SubmissionEntity submissionEntity);
 
+    @BeanMapping(ignoreUnmappedSourceProperties = { "games", "availabilities", "answers", "opponents", "user" })
+    @Mapping(target = "opponents", ignore = true)
+    @Mapping(target = "answers", ignore = true)
+    @Mapping(target = "games", ignore = true)
+    @Mapping(target = "availabilities", ignore = true)
+    @Mapping(target = "user", ignore = true)
+    @Mapping(target = "marathonId", source = "marathon.id")
+    Submission toToplevelDomainWithoutUser(SubmissionEntity submissionEntity);
+
     @InheritInverseConfiguration(name = "toDomain")
     SubmissionEntity fromDomain(Submission submission);
 }
