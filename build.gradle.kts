@@ -19,7 +19,7 @@ dependencyManagement {
 
 project.group = "app.oengus"
 // Version code is year.month.(release num)
-project.version = "2026.12.1"
+project.version = "2026.12.2"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_25
