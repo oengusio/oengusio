@@ -78,7 +78,7 @@ public class User implements IUsername {
     private String pronouns;
 
     @Nullable
-    @Size(max = 3)
+    @Size(max = 10)
     @Column(name = "country")
     private String country;
 

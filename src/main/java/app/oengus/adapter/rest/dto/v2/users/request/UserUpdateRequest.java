@@ -46,7 +46,8 @@ public class UserUpdateRequest {
     private List<String> languagesSpoken = new ArrayList<>();
 
     @Nullable
-    @Size(max = 3)
+    @Size(max = 6)
+    @Pattern(regexp = "^[A-Z\\-]+$")
     @Schema(description = "The country that this user resides in")
     private String country;
 
@@ -81,6 +82,11 @@ public class UserUpdateRequest {
     @AssertTrue(message = "The country code is not valid")
     public boolean isCountryValid() {
         if (this.country == null || this.country.isBlank()) {
+            return true;
+        }
+
+        // TODO: manual overrides until I find (or let's be honest, have AI make) an enum with these subdivisions
+        if ("GB-SCT".equals(this.country) || "GB-WLS".equals(this.country)) {
             return true;
         }
 

@@ -1407,7 +1407,6 @@
         </addColumn>
     </changeSet>
 
-
     <!-- Add Wibby to the users table if they're missing -->
     <changeSet id="20261116-02" author="duncte123">
         <preConditions onFail="MARK_RAN">
@@ -1422,5 +1421,11 @@
             INSERT INTO user_roles(user_id, role)
             VALUES ((SELECT id FROM users WHERE username = 'ghost' LIMIT 1), 0);
         </sql>
+    </changeSet>
+
+    <changeSet id="20261208-1" author="duncte123">
+        <!-- Hello past me, did you know ISO 3166 has at least 6 characters sometimes?-->
+        <modifyDataType tableName="users" columnName="country" newDataType="varchar(10)"/>
+        <modifyDataType tableName="marathon" columnName="country" newDataType="varchar(10)"/>
     </changeSet>
 </databaseChangeLog>
