@@ -1,4 +1,4 @@
-FROM azul/zulu-openjdk-alpine:25 AS builder
+FROM azul-zulu:25-jdk-debian AS builder
 
 WORKDIR /oengus-backend
 COPY gradle ./gradle
@@ -7,7 +7,7 @@ RUN ./gradlew --no-daemon dependencies
 COPY . .
 RUN ./gradlew --no-daemon bootJar
 
-FROM azul/zulu-openjdk-alpine:25-jre
+FROM azul-zulu:25-jre-debian
 
 RUN apk update --no-cache && apk add curl
 

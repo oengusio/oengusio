@@ -1,14 +1,13 @@
 package app.oengus.adapter.rest.dto.v2.users.request;
 
 import app.oengus.adapter.rest.dto.v2.users.ConnectionDto;
+import app.oengus.adapter.rest.dto.validation.country.ValidCountryCode;
 import app.oengus.application.LanguageService;
 import app.oengus.domain.OengusUser;
-import com.neovisionaries.i18n.CountryCode;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.commons.lang3.StringUtils;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -48,6 +47,7 @@ public class UserUpdateRequest {
     @Nullable
     @Size(max = 6)
     @Pattern(regexp = "^[A-Z\\-]+$")
+    @ValidCountryCode
     @Schema(description = "The country that this user resides in")
     private String country;
 
@@ -79,21 +79,22 @@ public class UserUpdateRequest {
             StringUtils.isNotEmpty(this.twitchId);
     }*/
 
-    @AssertTrue(message = "The country code is not valid")
-    public boolean isCountryValid() {
+    /*@AssertTrue(message = "The country code is not valid")
+    public boolean isCountryValid(IsoCodesFactory isoCodes) {
         if (this.country == null || this.country.isBlank()) {
             return true;
         }
 
-        // TODO: manual overrides until I find (or let's be honest, have AI make) an enum with these subdivisions
-        if ("GB-SCT".equals(this.country) || "GB-WLS".equals(this.country)) {
-            return true;
+        if (this.country.contains("-")) {
+            final var subDivision = isoCodes.getSubdivisions().getByCode(this.country);
+
+            return subDivision != null;
         }
 
-        final CountryCode byCode = CountryCode.getByCode(this.country);
+        final var countryDb = isoCodes.getCountries();
 
-        return byCode != null && byCode != CountryCode.UNDEFINED;
-    }
+        return countryDb.getByAlpha2(this.country) != null || countryDb.getByAlpha3(this.country) != null;
+    }*/
 
     @AssertTrue(message = "One of the languages in languages_spoken is not supported by Oengus")
     public boolean isLanguagesSpokenValid() {

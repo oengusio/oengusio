@@ -1,5 +1,6 @@
 package app.oengus.adapter.rest.dto.v2.marathon;
 
+import app.oengus.adapter.rest.dto.validation.country.ValidCountryCode;
 import app.oengus.domain.Connection;
 import app.oengus.domain.OengusUser;
 import app.oengus.domain.SocialPlatform;
@@ -67,7 +68,9 @@ public class MarathonSettingsDto {
     @Size(max = 150)
     private String location;
 
-    @Size(max = 3)
+    @Size(max = 6)
+    @Pattern(regexp = "^[A-Z\\-]+$")
+    @ValidCountryCode(nullable = false)
     private String country;
 
     @NotNull

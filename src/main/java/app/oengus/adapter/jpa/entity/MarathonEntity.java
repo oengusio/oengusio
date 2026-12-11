@@ -105,7 +105,7 @@ public class MarathonEntity {
     private String discord;
 
     @Column(name = "country")
-    @Size(max = 3)
+    @Size(max = 10)
     private String country;
 
     @Column(name = "discord_privacy")

@@ -62,6 +62,9 @@ dependencies {
 //    implementation("org.liquibase:liquibase-core")
     implementation("io.micrometer:micrometer-registry-prometheus")
 
+    // oh, hello
+    implementation("net.oengus:java-isocodes:1.0")
+
     // Authentication + OTP
     implementation("com.google.zxing:core:3.5.4")
     implementation("de.taimos:totp:1.0")
