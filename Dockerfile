@@ -9,7 +9,8 @@ RUN ./gradlew --no-daemon bootJar
 
 FROM azul-zulu:25-jre-debian
 
-RUN apk update --no-cache && apk add curl
+#RUN apk update --no-cache && apk add curl
+RUN apt update && apt install curl iso-codes
 
 WORKDIR /oengus-backend
 COPY --from=builder /oengus-backend/build/libs/oengusio-*.jar ./oengusio.jar
