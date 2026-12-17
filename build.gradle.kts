@@ -116,7 +116,7 @@ dependencies {
     implementation("org.javassist:javassist:3.32.0-GA")
     implementation("com.google.code.findbugs:jsr305:3.0.2")
 
-    implementation("com.rabbitmq:amqp-client:5.37.1")
+    implementation("com.rabbitmq:amqp-client:5.38.0")
     implementation("org.mapstruct:mapstruct:$mapstructVersion")
 
     // development tools, will be removed in production builds
