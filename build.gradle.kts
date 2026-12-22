@@ -136,7 +136,7 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-cache-test")
     testImplementation("net.datafaker:datafaker:2.7.0")
     testAnnotationProcessor("org.mapstruct:mapstruct-processor:$mapstructVersion")
-    testRuntimeOnly("com.h2database:h2:2.4.240")
+    testRuntimeOnly("com.h2database:h2:2.5.252")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
