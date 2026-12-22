@@ -90,7 +90,7 @@ dependencies {
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.0")
 
     // documentation
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.1")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.3.0")
 
     // iCal4J
     implementation("org.mnode.ical4j:ical4j:4.5.0")
