@@ -35,6 +35,10 @@ Mentioned models are available on this page under the models section at the bott
     "event": "PING"
 }
 ```
+
+> [!IMPORTANT]
+> The webhook server must reply with `{"reply":"PONG"}` instantly for Oengus to consider the webhook valid.
+
 ### Donation event
 ```json5
 {

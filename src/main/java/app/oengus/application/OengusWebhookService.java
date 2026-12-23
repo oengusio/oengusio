@@ -39,7 +39,7 @@ public class OengusWebhookService {
     private final SubmissionPersistencePort submissionPersistencePort;
 
     // TODO: replace bot webhook with settings.
-    /// <editor-fold desc="event functions">
+    // <editor-fold desc="event functions">
     // TODO: fix this when donations are fixed
     public void sendDonationEvent(final String url, final Object donation) throws IOException {
         final ObjectNode data = mapper.createObjectNode()
@@ -201,14 +201,18 @@ public class OengusWebhookService {
                 .build();
 
             try (final Response response = this.client.newCall(request).execute()) {
-                return response.isSuccessful();
+                if (!response.isSuccessful()) {
+                    return false;
+                }
+
+                return "{\"reply\":\"PONG\"}".equals(response.body().string());
             }
             // IllegalArgumentException in case of an invalid url
         } catch (IOException | IllegalArgumentException ignored) {
             return false;
         }
     }
-    /// </editor-fold>
+    // </editor-fold>
 
     private boolean handleOnBot(final String rawUrl) {
         if (!rawUrl.startsWith("oengus-bot")) {
