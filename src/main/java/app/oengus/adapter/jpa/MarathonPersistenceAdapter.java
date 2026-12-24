@@ -52,6 +52,10 @@ public class MarathonPersistenceAdapter implements MarathonPersistencePort {
             }
         });
 
+        if (entity.getDiscordSettings() != null) {
+            entity.getDiscordSettings().setMarathon(entity);
+        }
+
         // HACK: teams are not stored in the current domain model so we need to do it this way.
         entity.setTeams(List.of());
 

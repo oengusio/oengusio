@@ -71,6 +71,7 @@ public class Marathon {
     private String discordGuildId;
     private String discordGuildName;
     private boolean discordRequired = false;
+    private DiscordSettings discordSettings;
 
     // TODO: teams/volunteering settings
 

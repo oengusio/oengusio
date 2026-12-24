@@ -201,6 +201,9 @@ public class MarathonEntity {
     @Column(name = "announce_accepted_submissions")
     private boolean announceAcceptedSubmissions = false;
 
+    @OneToOne(mappedBy = "marathon", cascade = ALL, orphanRemoval = true)
+    private MarathonDiscordSettings discordSettings = null;
+
     @Column(name = "user_info_hidden")
     private String userInfoHidden; // Fields of user info to hide?
 
