@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.security.auth.login.LoginException;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -41,6 +42,10 @@ public class DiscordService {
 
     public DiscordGuild getGuildById(final String guildId) {
         return this.discordApi.getGuild(this.botToken, guildId);
+    }
+
+    public List<?> listChannelsByGuildId(final String guildId) {
+        return this.discordApi.getGuildChannels(this.botToken, guildId);
     }
 
     public DiscordMember getMemberById(final String guildId, final String userId) {

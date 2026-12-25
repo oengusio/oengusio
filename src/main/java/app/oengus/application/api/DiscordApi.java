@@ -8,6 +8,8 @@ import app.oengus.configuration.CoreFeignConfiguration;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @FeignClient(value = "discord", url = "https://discord.com/api/v10", configuration = CoreFeignConfiguration.class)
 public interface DiscordApi {
 
@@ -22,6 +24,9 @@ public interface DiscordApi {
 
     @RequestMapping(method = RequestMethod.GET, value = "/guilds/{guildId}")
     DiscordGuild getGuild(@RequestHeader("Authorization") String token, @PathVariable("guildId") String guildId);
+
+    @RequestMapping(method = RequestMethod.GET, value = "/guilds/{guildId}/channels")
+    List<?> getGuildChannels(@RequestHeader("Authorization") String token, @PathVariable("guildId") String guildId);
 
     @RequestMapping(method = RequestMethod.GET, value = "/guilds/{guildId}/members/{userId}")
     DiscordMember getGuildMember(@RequestHeader("Authorization") String token, @PathVariable("guildId") String guildId, @PathVariable("userId") String userId);

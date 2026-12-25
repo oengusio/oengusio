@@ -5,6 +5,7 @@ import app.oengus.application.MarathonService;
 import app.oengus.domain.api.discord.DiscordInvite;
 import app.oengus.domain.api.discord.DiscordMember;
 import app.oengus.domain.exception.OengusBusinessException;
+import app.oengus.domain.marathon.DiscordSettings;
 import feign.FeignException;
 import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -15,6 +16,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
 
 import static app.oengus.adapter.rest.helper.HeaderHelpers.cachingHeaders;
 
@@ -55,7 +58,9 @@ public class DiscordController {
             final var marathon = this.marathonService.findById(marathonId).orElseThrow(
                 () -> new NotFoundException("Marathon not found")
             );
-            final String guildId = marathon.getDiscordGuildId();
+            final String guildId = Optional.ofNullable(marathon.getDiscordSettings())
+                .map(DiscordSettings::getGuildId)
+                .orElse("");
 
             if (StringUtils.isEmpty(guildId)) {
                 throw new OengusBusinessException("NO_GUILD_ID_SET");
