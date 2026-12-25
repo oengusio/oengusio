@@ -1428,4 +1428,33 @@
         <modifyDataType tableName="users" columnName="country" newDataType="varchar(10)"/>
         <modifyDataType tableName="marathon" columnName="country" newDataType="varchar(10)"/>
     </changeSet>
+
+    <changeSet id="20261225-1" author="duncte123">
+        <createTable tableName="marathon_discord_settings">
+            <column name="marathon_id" type="varchar(10)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="guild_name" type="varchar(100)" />
+            <column name="guild_id" type="varchar(20)"/>
+            <column name="info_log_channel_id" type="varchar(20)"/>
+            <column name="info_log_channel_name" type="varchar(100)"/>
+            <column name="audit_log_channel_id" type="varchar(20)"/>
+            <column name="audit_log_channel_name" type="varchar(100)"/>
+
+            <column name="notif_new_submission" type="boolean" defaultValueBoolean="true" />
+            <column name="notif_accepted_submission" type="boolean" defaultValueBoolean="true" />
+            <column name="notif_edit_submission" type="boolean" defaultValueBoolean="true" />
+            <column name="notif_delete_submission" type="boolean" defaultValueBoolean="true" />
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="marathon_discord_settings" baseColumnNames="marathon_id"
+                                 constraintName="fk_marathon_discord_settings"
+                                 referencedTableName="marathon"
+                                 referencedColumnNames="id"/>
+
+        <createIndex tableName="marathon_discord_settings" indexName="marathon_id_idx">
+            <column name="marathon_id"/>
+        </createIndex>
+    </changeSet>
 </databaseChangeLog>

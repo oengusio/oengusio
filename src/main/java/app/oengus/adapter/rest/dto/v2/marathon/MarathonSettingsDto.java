@@ -30,7 +30,7 @@ public class MarathonSettingsDto {
     @NotNull(message = "The marathon name must not be null")
     @Size(min = 4, max = 40)
     @Pattern(regexp = "^[\\w\\- ]{4,40}$")
-    @Schema(required = true, description = "The name of this marathon")
+    @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "The name of this marathon")
     private String name;
 
     @NotNull(message = "The marathon description must not be null, empty strings are allowed however")
@@ -90,8 +90,11 @@ public class MarathonSettingsDto {
     private Boolean videoRequired = true;
     private Boolean allowEmulators = true;
     private Boolean discordRequired = false;
+    @Deprecated
     private String discordGuildId;
+    @Deprecated
     private String discordGuildName;
+    private MarathonDiscordSettingsDto discordSettings;
     // TODO: can the user configure this field?
 //    private Boolean canEditSubmissions = false;
     private Boolean submissionsOpen = false;

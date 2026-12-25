@@ -68,7 +68,9 @@ public class Marathon {
     private String donationCurrency;
 
     // Discord settings
+    @Deprecated
     private String discordGuildId;
+    @Deprecated
     private String discordGuildName;
     private boolean discordRequired = false;
     private DiscordSettings discordSettings;

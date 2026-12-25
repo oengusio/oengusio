@@ -187,10 +187,12 @@ public class MarathonEntity {
     @Size(max = 100)
     private String youtube;
 
+    @Deprecated
     @Column(name = "discord_guild_id")
     @Size(max = 20)
     private String discordGuildId;
 
+    @Deprecated
     @Column(name = "discord_guild_name")
     @Size(max = 100)
     private String discordGuildName;

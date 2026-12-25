@@ -1,14 +1,23 @@
 package app.oengus.domain.marathon;
 
-public record DiscordSettings(
-    String guildName,
-    String guildId,
-    String infoLogChannelId,
-    String auditLogChannelId,
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
-    boolean notifNewSubmission,
-    boolean notifAcceptedSubmission,
-    boolean notifEditSubmission,
-    boolean notifDeleteSubmission
-) {
+@Getter
+@Setter
+@EqualsAndHashCode
+public class DiscordSettings {
+    private String marathonId;
+    private String guildName;
+    private String guildId;
+    private String infoLogChannelId;
+    private String infoLogChannelName;
+    private String auditLogChannelId;
+    private String auditLogChannelName;
+
+    private boolean notifNewSubmission;
+    private boolean notifAcceptedSubmission;
+    private boolean notifEditSubmission;
+    private boolean notifDeleteSubmission;
 }

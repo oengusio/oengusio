@@ -5,7 +5,9 @@ import app.oengus.adapter.rest.dto.MarathonStatsDto;
 import app.oengus.adapter.rest.dto.v1.MarathonBasicInfoDto;
 import app.oengus.adapter.rest.dto.v1.V1QuestionDto;
 import app.oengus.adapter.rest.dto.v1.request.MarathonCreateRequestDto;
+import app.oengus.adapter.rest.dto.v2.marathon.MarathonDiscordSettingsDto;
 import app.oengus.adapter.rest.dto.v2.marathon.MarathonSettingsDto;
+import app.oengus.domain.marathon.DiscordSettings;
 import app.oengus.domain.marathon.Marathon;
 import app.oengus.domain.marathon.MarathonStats;
 import app.oengus.domain.marathon.Question;
@@ -16,6 +18,7 @@ import org.mapstruct.*;
     injectionStrategy = InjectionStrategy.CONSTRUCTOR,
     uses = {
         UserDtoMapper.class,
+        MarathonDiscordSettingsDtoMapper.class,
     }
 )
 public interface MarathonDtoMapper {
@@ -56,6 +59,7 @@ public interface MarathonDtoMapper {
     @Mapping(target = "moderators", ignore = true)
     @Mapping(target = "questions", ignore = true)
     @Mapping(target = "canEditSubmissions", ignore = true)
+    @Mapping(target = "discordSettings", nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.SET_TO_NULL)
     @BeanMapping(nullValuePropertyMappingStrategy =  NullValuePropertyMappingStrategy.IGNORE)
     void applyUpdateRequest(@MappingTarget Marathon marathon, MarathonSettingsDto createRequest);
 }

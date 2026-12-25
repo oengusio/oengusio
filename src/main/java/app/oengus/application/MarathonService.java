@@ -128,6 +128,10 @@ public class MarathonService {
     }
 
     public Marathon update(final String id, final Marathon patch) {
+        if (patch.getDiscordSettings() != null) {
+            patch.getDiscordSettings().setMarathonId(id);
+        }
+
         final var oldMarathon = this.marathonPersistencePort.findById(id)
             .orElseThrow(MarathonNotFoundException::new);
         final boolean markedSelectionDone = !oldMarathon.isSelectionDone() && patch.isSelectionDone();

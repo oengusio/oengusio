@@ -11,6 +11,7 @@ import org.mapstruct.*;
     unmappedTargetPolicy = ReportingPolicy.ERROR
 )
 public interface MarathonDiscordSettingsJPAMapper {
+    @Mapping(target = "marathonId", source = "id")
     @BeanMapping(ignoreUnmappedSourceProperties = { "marathon" })
     DiscordSettings toDomain(MarathonDiscordSettings entity);
 
