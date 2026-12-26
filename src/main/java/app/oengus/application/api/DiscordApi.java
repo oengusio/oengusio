@@ -1,9 +1,6 @@
 package app.oengus.application.api;
 
-import app.oengus.domain.api.discord.DiscordGuild;
-import app.oengus.domain.api.discord.DiscordInvite;
-import app.oengus.domain.api.discord.DiscordMember;
-import app.oengus.domain.api.discord.DiscordUser;
+import app.oengus.domain.api.discord.*;
 import app.oengus.configuration.CoreFeignConfiguration;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
@@ -26,7 +23,7 @@ public interface DiscordApi {
     DiscordGuild getGuild(@RequestHeader("Authorization") String token, @PathVariable("guildId") String guildId);
 
     @RequestMapping(method = RequestMethod.GET, value = "/guilds/{guildId}/channels")
-    List<?> getGuildChannels(@RequestHeader("Authorization") String token, @PathVariable("guildId") String guildId);
+    List<DiscordChannel> getGuildChannels(@RequestHeader("Authorization") String token, @PathVariable("guildId") String guildId);
 
     @RequestMapping(method = RequestMethod.GET, value = "/guilds/{guildId}/members/{userId}")
     DiscordMember getGuildMember(@RequestHeader("Authorization") String token, @PathVariable("guildId") String guildId, @PathVariable("userId") String userId);

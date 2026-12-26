@@ -2,15 +2,12 @@ package app.oengus.application;
 
 import app.oengus.application.api.DiscordApi;
 import app.oengus.application.api.DiscordOauthApi;
+import app.oengus.domain.api.discord.*;
 import app.oengus.domain.exception.auth.UnknownUserException;
 import app.oengus.application.port.persistence.UserPersistencePort;
 import app.oengus.application.port.security.UserSecurityPort;
 import app.oengus.domain.OengusUser;
 import app.oengus.adapter.rest.dto.SyncDto;
-import app.oengus.domain.api.discord.DiscordGuild;
-import app.oengus.domain.api.discord.DiscordInvite;
-import app.oengus.domain.api.discord.DiscordMember;
-import app.oengus.domain.api.discord.DiscordUser;
 import app.oengus.application.helper.OauthHelper;
 import app.oengus.domain.AccessToken;
 import app.oengus.configuration.params.DiscordParams;
@@ -44,8 +41,12 @@ public class DiscordService {
         return this.discordApi.getGuild(this.botToken, guildId);
     }
 
-    public List<?> listChannelsByGuildId(final String guildId) {
-        return this.discordApi.getGuildChannels(this.botToken, guildId);
+    public List<DiscordChannel> listChannelsByGuildId(final String guildId) {
+        return this.discordApi.getGuildChannels(this.botToken, guildId)
+            .stream()
+            // TODO: filter on write permission as well.
+            .filter((it) -> it.getType() == DiscordChannel.ChannelType.GUILD_TEXT)
+            .toList();
     }
 
     public DiscordMember getMemberById(final String guildId, final String userId) {
