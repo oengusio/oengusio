@@ -12,15 +12,15 @@ import java.util.List;
 
 @Schema(description = "Question that ia asked to a user during the submission process")
 public record QuestionDto(
-    @Schema(description = "The unique identifier of the question", required = true)
+    @Schema(description = "The unique identifier of the question", requiredMode = Schema.RequiredMode.REQUIRED)
     int id,
 
     @NotNull
     @Size(max = 50)
-    @Schema(description = "Label of this question", required = true)
+    @Schema(description = "Label of this question", requiredMode = Schema.RequiredMode.REQUIRED)
     String label,
 
-    @Schema(description = "True if the user must fill in this question", required = true)
+    @Schema(description = "True if the user must fill in this question", requiredMode = Schema.RequiredMode.REQUIRED)
     boolean required,
 
     @NotNull
@@ -29,18 +29,18 @@ public record QuestionDto(
     List<String> options,
 
     @NotNull
-    @Schema(description = "The type of question", required = true)
+    @Schema(description = "The type of question", requiredMode = Schema.RequiredMode.REQUIRED)
     FieldType fieldType,
 
     @NotNull
-    @Schema(description = "SUBMISSION or DONATION", required = true)
+    @Schema(description = "SUBMISSION or DONATION", requiredMode = Schema.RequiredMode.REQUIRED)
     QuestionType type,
 
     @Size(max = 1000)
     @Schema(description = "Description shown to the user if question is FREETEXT. Only required if fieldType is FREETEXT")
     String description,
 
-    @Schema(description = "The position of this question", required = true)
+    @Schema(description = "The position of this question", requiredMode = Schema.RequiredMode.REQUIRED)
     int position
 ) {
 

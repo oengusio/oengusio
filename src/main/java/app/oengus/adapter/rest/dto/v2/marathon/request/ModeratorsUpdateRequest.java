@@ -10,7 +10,7 @@ import lombok.Setter;
 public class ModeratorsUpdateRequest {
     @Schema(
         description = "User IDs to used as moderators. Existing moderators not present in this array will be removed from the moderator list.",
-        required = true
+        requiredMode = Schema.RequiredMode.REQUIRED
     )
     private int[] userIds;
 }

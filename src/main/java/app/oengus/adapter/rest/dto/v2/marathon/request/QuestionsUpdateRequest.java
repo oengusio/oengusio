@@ -17,7 +17,7 @@ import java.util.List;
 public class QuestionsUpdateRequest {
     // TODO: limit the amount of questions that can be added
     @NotNull
-    @Schema(description = "The questions to be updated, only questions of type SUBMISSION are supported", required = true)
+    @Schema(description = "The questions to be updated, only questions of type SUBMISSION are supported", requiredMode = Schema.RequiredMode.REQUIRED)
     private List<QuestionDto> questions;
 
     @JsonIgnore
