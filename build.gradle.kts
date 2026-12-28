@@ -113,7 +113,7 @@ dependencies {
     implementation("org.passay:passay:2.0.0")
 
     // idk
-    implementation("org.javassist:javassist:3.32.0-GA")
+    implementation("org.javassist:javassist:3.33.0-GA")
     implementation("com.google.code.findbugs:jsr305:3.0.2")
 
     implementation("com.rabbitmq:amqp-client:5.39.0")
