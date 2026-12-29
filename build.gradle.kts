@@ -45,7 +45,7 @@ val snippetsDir = file("build/generated-snippets")
 extra["snippetsDir"] = snippetsDir
 
 val sentryVersion = "8.68.0"
-val mapstructVersion = "1.6.3"
+val mapstructVersion = "1.7.0"
 
 // TODO: gradle version catalog
 dependencies {
